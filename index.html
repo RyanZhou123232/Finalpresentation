@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>若水 Like Water</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  hushed, elegiac, a private museum at dusk
+   IDEA   my grandfather's study: the room is the exhibition, each object a door into one generation
+   PICTURE a painted room in lamplight, window onto Shenzhen at night; clicked objects fly forward
+   COLOUR  umber-black room, rice-paper ink, one cinnabar seal red
+   TYPE    Ma Shan Zheng brush for Chinese, Cormorant Garamond display, Inter text
+   LAYOUT  full-bleed room; panels split object | text; phone stacks object over text */
+:root{color-scheme:dark;--bg:#0c0907;--paper:#efe6d4;--dim:rgba(239,230,212,.66);--faint:rgba(239,230,212,.22);--red:#c23b22;--red2:#e46a50}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--paper);font:16.5px/1.7 Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.brush{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif}
+.disp{font-family:"Cormorant Garamond","Iowan Old Style",Georgia,serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,.obj:focus-visible{outline:2px solid var(--red2);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#world{position:fixed;inset:0;transition:transform 1.1s cubic-bezier(.2,.7,.1,1),filter 1.1s cubic-bezier(.2,.7,.1,1);will-change:transform}
+#world.focus{filter:blur(9px) brightness(.38) saturate(.8)}
+#world.intro{filter:blur(3px) brightness(.45)}
+#para{position:absolute;inset:-2%;transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+#room{width:100%;height:100%;display:block}
+.obj{cursor:pointer;fill:transparent;outline:none}
+.photo{filter:brightness(.8) saturate(.72) contrast(1.06) sepia(.14)}
+#dim{opacity:0;transition:opacity .45s ease;pointer-events:none}
+#dim.on{opacity:.55}
+#hl{opacity:0;transition:opacity .35s ease;pointer-events:none}
+#hl.on{opacity:1}
+.hlimg{filter:brightness(1.3) saturate(.85) contrast(1.06) sepia(.1)}
+.mote{animation:drift linear infinite}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}15%{opacity:.7}85%{opacity:.5}100%{transform:translate(28px,-90px);opacity:0}}
+#tip{position:fixed;pointer-events:none;font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic;color:var(--paper);text-shadow:0 2px 14px #000;opacity:0;transition:opacity .25s;white-space:nowrap;z-index:5}
+</style>
+<div id="world" class="intro"><div id="para">
+<svg id="room" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice" aria-label="My grandfather's study">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .9  0 0 0 0 .85  0 0 0 0 .78  0 0 0 .55 0"/></filter>
+<filter id="blurM" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+<radialGradient id="gVig" cx=".5" cy=".55" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+<radialGradient id="gWarm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".16"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
+<clipPath id="clipHL"><path id="hlPoly" d=""/></clipPath><filter id="soft2" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation=".7"/></filter><filter id="haloB" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<image class="photo" href="room.jpg" width="1376" height="768" preserveAspectRatio="none"/>
+<g class="photo"><rect x="1161" y="217" width="71" height="16" fill="#6a5634" filter="url(#soft2)"/><text x="1196.5" y="230.5" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="900" font-size="13.5" fill="#7c2a17" letter-spacing="1">新青年</text></g>
+<ellipse cx="490" cy="380" rx="280" ry="160" fill="url(#gWarm)"/>
+<g id="dust"></g>
+<rect id="dim" width="1376" height="768" fill="#040302"/>
+<rect width="1376" height="768" filter="url(#grain)" opacity=".08" pointer-events="none"/>
+<rect width="1376" height="768" fill="url(#gVig)" pointer-events="none"/>
+<path id="nextRim" d="" fill="none" stroke="#ffe2b8" stroke-width="4" stroke-linejoin="round" filter="url(#haloB)"/>
+<g id="hl"><path id="halo" d="" fill="none" stroke="#ffe2b8" stroke-width="10" stroke-linejoin="round" filter="url(#haloB)"/><path id="rim" d="" fill="none" stroke="#fff4e0" stroke-width="2.2" stroke-linejoin="round" opacity="1"/><image class="photo hlimg" href="room.jpg" width="1376" height="768" preserveAspectRatio="none" clip-path="url(#clipHL)"/></g>
+<polygon class="obj" id="o4" data-i="4" points="0,0 252,0 252,528 0,528" tabindex="0" role="button" aria-label="The window"/>
+<polygon class="obj" id="o6b" data-i="6" points="312,62 386,62 388,432 310,432" tabindex="-1"/>
+<polygon class="obj" id="o2" data-i="2" points="1240,462 1345,470 1330,620 1225,607" tabindex="0" role="button" aria-label="My grandfather's army photograph"/>
+<polygon class="obj" id="o1" data-i="1" points="973,435 1132,435 1133,487 973,487" tabindex="0" role="button" aria-label="Ten yuan and the comic"/>
+<polygon class="obj" id="o3" data-i="3" points="109,551 170,541 175,560 200,559 208,589 165,596 121,606" tabindex="0" role="button" aria-label="Admission letter and train ticket"/>
+<polygon class="obj" id="o6" data-i="6" points="528,380 547,380 553,395 555,413 555,445 600,445 630,440 750,445 680,470 540,462 520,457 520,413 523,393" tabindex="0" role="button" aria-label="The seal 若水"/>
+<polygon class="obj" id="o5" data-i="5" points="1057,537 1162,532 1173,555 1062,560" tabindex="0" role="button" aria-label="Boarding pass"/>
+<polygon class="obj" id="o0b" data-i="0" points="985,258 998,258 998,245 1010,244 1008,226 1024,225 1018,244 1032,245 1032,256 1058,258 1058,266 1038,278 1032,293 1040,305 992,305 1000,293 998,268 985,266" tabindex="-1"/>
+<polygon class="obj" id="o1b" data-i="1" points="1016,361 1081,361 1081,395 1016,394" tabindex="-1"/>
+<polygon class="obj" id="o5b" data-i="5" points="1138,640 1268,615 1285,632 1150,654" tabindex="-1"/>
+<polygon class="obj" id="o0" data-i="0" points="1160,215 1232,213 1233,300 1160,302" tabindex="0" role="button" aria-label="New Youth"/>
+</svg>
+</div></div>
+<div id="tip"></div>
+
+<style>
+#intro{position:fixed;inset:0;display:flex;align-items:flex-end;padding:0 max(6vw,20px) max(9vh,40px);z-index:10;transition:opacity 1s ease,visibility 1s}
+#intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+#intro .in{max-width:760px}
+#intro .big{font-size:clamp(84px,11.5vw,168px);line-height:.95;margin:0;letter-spacing:.04em;white-space:nowrap}
+#intro h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(38px,4.6vw,58px);line-height:1.05;margin:14px 0 18px;letter-spacing:-.01em}
+#intro p{font-size:18px;color:var(--dim);margin:0 0 30px;max-width:30em}
+#enter{display:inline-flex;align-items:center;gap:14px;padding:14px 26px;min-height:48px;border:1px solid var(--faint);border-radius:40px;font-size:16px;transition:background .3s,border-color .3s}
+#enter:hover{background:rgba(239,230,212,.08);border-color:var(--dim)}
+#enter span{color:var(--red2)}
+#hint{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;color:var(--dim);opacity:0;transition:opacity 1.2s;pointer-events:none;white-space:nowrap;z-index:4;text-shadow:0 2px 12px #000}
+#hint.on{opacity:1}
+#home{position:fixed;top:22px;left:max(3vw,16px);font-size:34px;z-index:6;opacity:0;transition:opacity .8s}
+#home.on{opacity:.85}
+#story{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(1060px,94vw);padding:0 0 18px;z-index:12;opacity:0;pointer-events:none;transition:opacity .8s}
+#story.on{opacity:1;pointer-events:auto}
+body.reading #story{opacity:0;pointer-events:none}
+#story ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative}
+#story ol::before{content:"";position:absolute;left:6%;right:6%;top:31px;height:1px;background:var(--faint)}
+#story li button{width:100%;min-height:72px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 2px;color:rgba(239,230,212,.38);transition:color .3s}
+#story .yr{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;line-height:1}
+#story .dot{width:9px;height:9px;border-radius:50%;background:#2a221b;box-shadow:0 0 0 1px var(--faint);transition:background .3s,box-shadow .3s,transform .3s}
+#story .nm{font-size:13px;line-height:1.2;text-align:center}
+#story li button:hover{color:var(--paper)}
+#story li.seen button{color:var(--dim)}
+#story li.seen .dot{background:var(--dim);box-shadow:none}
+#story li.next button{color:var(--paper)}
+#story li.next .dot{background:var(--red2);box-shadow:0 0 0 5px rgba(228,106,80,.18);transform:scale(1.15)}
+#nexthint{margin:4px 0 0;text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--paper);text-shadow:0 2px 12px #000}
+#nexthint span{color:var(--red2)}
+#story::before{content:"";position:absolute;inset:-60px -10vw 0;background:linear-gradient(180deg,transparent,rgba(8,6,4,.82));z-index:-1;pointer-events:none}
+@media (max-width:760px){#story .nm{display:none}#story .yr{font-size:13px}#nexthint{font-size:16px}}
+#nextRim{animation:breathe 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
+#warp{position:fixed;inset:0;z-index:30;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at center,rgba(255,226,180,.10),rgba(0,0,0,.35) 70%)}
+#warp.on{opacity:1;visibility:visible}
+#warp.out{opacity:0;transition:opacity .9s ease}
+#warp .wy{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(96px,16vw,220px);line-height:1;letter-spacing:.04em;color:var(--paper);font-variant-numeric:tabular-nums;text-shadow:0 0 40px rgba(255,220,170,.35);text-align:center}
+#warp .ws{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--dim);margin-top:10px;text-align:center}
+#flash{position:fixed;inset:0;z-index:29;background:#fff3dd;opacity:0;pointer-events:none}
+#world.warping{transition:none!important;transform:scale(1.4)!important;filter:blur(22px) brightness(1.7) sepia(.7) saturate(.6)!important}
+#world.settle{transition:transform 2.6s cubic-bezier(.16,.8,.2,1),filter 2.6s cubic-bezier(.16,.8,.2,1)!important}
+
+</style>
+<section id="intro">
+<div class="in">
+<p class="big brush">上善若水</p>
+<h1>The story of my family</h1>
+<p>Three generations whose lives, together, trace China’s modernization. A family exhibition by Linfeng (Ryan) Zhou.</p>
+<button id="enter">Enter the room <span>→</span></button>
+</div>
+</section>
+<div id="hint">Click the glowing object, or press →</div>
+<button id="home" class="brush" aria-label="Back to the title">若水</button>
+<nav id="story" aria-label="The story so far"><ol id="storyList"></ol><p id="nexthint"></p></nav>
+<div id="flash"></div>
+<div id="warp" aria-hidden="true"><div><div class="wy" id="wy">2026</div><div class="ws" id="ws">travelling back</div></div></div>
+
+<style>
+#panel{position:fixed;inset:0;z-index:11;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);visibility:hidden;opacity:0;transition:opacity .7s ease .25s,visibility .7s}
+#panel.on{visibility:visible;opacity:1}
+#stage{position:relative;display:grid;place-items:center;padding:12vh 4vw 6vh}
+#stage::before{content:"";position:absolute;inset:12% 10%;background:radial-gradient(closest-side,rgba(255,226,180,.16),transparent);pointer-events:none}
+#stage svg{width:min(100%,600px);max-height:72vh;border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(239,230,212,.08);position:relative}
+#stage img{max-width:min(100%,520px);max-height:72vh;box-shadow:0 30px 60px rgba(0,0,0,.6);position:relative}
+#stage .huge{font-size:clamp(150px,20vw,300px);line-height:1;position:relative;color:var(--paper)}
+#stage .huge+.seal{position:absolute;right:22%;bottom:24%}
+#text{overflow-y:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 90%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 90%,transparent);padding:12vh max(5vw,24px) 120px 2vw;background:linear-gradient(90deg,rgba(12,9,7,0),rgba(12,9,7,.55) 18%)}
+#text .inner{max-width:560px;transition:opacity .35s}
+#text .inner.fade{opacity:0}
+.seal{display:inline-grid;place-items:center;width:58px;height:58px;background:var(--red);color:#f6ead8;font-size:38px;line-height:1;border-radius:3px;box-shadow:inset 0 0 0 3px rgba(246,234,216,.18)}
+#text h2{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(40px,4.4vw,60px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 6px;text-wrap:balance}
+#text .meta{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;color:var(--dim);margin:0 0 30px}
+#text p{margin:0 0 18px;color:rgba(239,230,212,.86)}
+#text blockquote{margin:34px 0 26px;padding:24px 0 0;border-top:1px solid var(--faint);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(25px,2.3vw,30px);line-height:1.28;color:var(--paper)}
+#text cite{display:block;font:14px/1.5 Inter,sans-serif;font-style:normal;color:var(--dim);margin-top:12px}
+#text .q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(25px,2.3vw,30px);line-height:1.28;color:var(--red2);margin:36px 0 0;padding-top:24px;border-top:1px solid var(--faint)}
+#text .nav{display:flex;justify-content:space-between;gap:16px;margin-top:48px;flex-wrap:wrap}
+#text .nav button{min-height:44px;font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--dim);transition:color .25s;text-align:left}
+#text .nav button:hover{color:var(--paper)}
+#text .nav .nx{margin-left:auto;text-align:right}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:34px 0 10px}
+.cols h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:26px;margin:0 0 8px;color:var(--paper)}
+.cols p{font-size:15.5px}
+.src{margin-top:40px;padding-top:24px;border-top:1px solid var(--faint)}
+.src h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:26px;margin:0 0 12px}
+.src li{font-size:14.5px;color:var(--dim);margin-bottom:8px}
+.src ul{padding-left:18px;margin:0}
+.sd{margin:22px 0 0;border-top:1px solid var(--faint)}
+.sd summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--paper)}
+.sd summary::-webkit-details-marker{display:none}
+.sd summary::after{content:"+";font-family:Inter,sans-serif;font-size:20px;color:var(--red2);transition:transform .3s}
+.sd[open] summary::after{transform:rotate(45deg)}
+.sdb{padding:4px 0 10px;border-left:2px solid var(--red);padding-left:18px}
+.sdb p{font-size:15.5px}
+.sdb .c{font-size:13.5px;color:var(--dim)}
+.sdb a{color:var(--red2);text-underline-offset:3px}
+#text .lead{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,2.4vw,32px);line-height:1.3;color:var(--paper)}
+.src2{margin-top:36px;padding-top:22px;border-top:1px solid var(--faint)}
+.src2 h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:24px;margin:0 0 10px}
+.src2 li{font-size:14.5px;color:var(--dim);margin-bottom:6px}
+.src2 ul{padding-left:18px;margin:0}
+.gal{position:relative;width:100%;max-width:640px}
+.track{display:flex;height:min(70vh,640px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.track img{max-width:92%;max-height:calc(100% - 50px);object-fit:contain;box-shadow:0 26px 60px rgba(0,0,0,.65);background:#f3eee4}
+.track figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--dim);text-align:center}
+.track figcaption .brush{font-style:normal;color:var(--paper);font-size:22px;margin-right:6px}
+.gnav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:10px;color:var(--dim);font-size:14px}
+.gnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--faint);font-size:18px}
+.gnav button:hover{border-color:var(--dim);color:var(--paper)}
+@media (max-width:760px){.track{height:36vh}#stage:has(.gal){height:46vh}}
+.ph{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative}
+.ph figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--dim)}
+#text .lede{font-size:17.5px;line-height:1.65;color:rgba(239,230,212,.9);margin:0 0 6px}
+#text .note{font-size:15.5px;color:var(--dim)}
+.viz{margin:26px 0 8px}
+.pairs{display:grid;gap:2px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:9px 0;border-bottom:1px solid rgba(239,230,212,.1);font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.1}
+.pr span:first-child{color:var(--paper)}.pr span:last-child{color:rgba(239,230,212,.4);font-style:italic}
+.pr.hot span:first-child{color:var(--red2)}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;gap:14px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:44px;height:1px;background:var(--faint)}
+.tn b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:34px;line-height:1;color:var(--paper)}
+.tn i{display:block;width:11px;height:11px;border-radius:50%;background:var(--dim);margin:12px 0 12px;position:relative}
+.tn span{font-size:14.5px;color:var(--dim);line-height:1.45;display:block}
+.tn.hot b{color:var(--red2)}.tn.hot i{background:var(--red2);box-shadow:0 0 0 6px rgba(228,106,80,.18)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
+.ch{border:1px solid var(--faint);border-radius:30px;padding:7px 14px;font-size:14.5px;color:var(--paper)}
+.ch.hot{border-color:var(--red2);color:var(--red2);font-family:"Ma Shan Zheng",serif;font-size:22px;padding:2px 16px}
+.ar{color:var(--dim)}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:6px;height:1px;background:var(--faint)}
+.rs{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.rs i{width:13px;height:13px;border-radius:50%;background:var(--dim);position:relative}
+.rs span{font-size:14px;color:var(--dim);line-height:1.3}
+.rs.hot i{background:var(--red2);box-shadow:0 0 0 6px rgba(228,106,80,.18)}.rs.hot span{color:var(--paper)}
+.vcap{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--dim);margin:16px 0 0!important;text-align:center}
+.fork{display:grid;gap:10px}
+.fk0{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--dim)}
+.fk1{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 16px;border-left:2px solid var(--dim);background:rgba(239,230,212,.04)}
+.fk1 b{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:24px;color:var(--paper)}
+.fk1 span{font-size:15px;color:var(--dim)}
+.fk1.hot{border-left-color:var(--red2)}.fk1.hot b{color:var(--red2)}
+.triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.td{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px;border:1px solid rgba(239,230,212,.12);text-align:center}
+.td b{font-size:52px;line-height:1;color:rgba(239,230,212,.55);font-weight:400}
+.td span{font-size:14.5px;color:var(--paper)}.td i{font-family:"Cormorant Garamond",serif;font-size:17px;color:var(--dim)}
+.td.hot{border-color:var(--red2)}.td.hot b{color:var(--red2)}
+.face{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center}
+.face>div:not(.vs){padding:18px;border:1px solid rgba(239,230,212,.12);height:100%}
+.face b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:30px;color:var(--paper);line-height:1}
+.face b.brush{font-family:"Ma Shan Zheng",serif;font-size:40px}
+.face p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;line-height:1.3;margin:12px 0 10px!important;color:var(--paper)!important}
+.face span{font-size:13.5px;color:var(--dim)}
+.face .hot{border-color:var(--red2)!important}.face .hot b{color:var(--red2)}
+.vs{color:var(--dim);font-size:22px}
+.arch{width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:16px;position:relative}
+.am{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.amm{max-width:100%;max-height:58vh;border-radius:3px;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(239,230,212,.08);animation:fadeIn .45s ease}
+svg.amm{width:100%}
+@keyframes fadeIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.am figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--dim);text-align:center}
+.thumbs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.th{width:58px;height:58px;padding:0;border-radius:3px;overflow:hidden;opacity:.45;outline:1px solid rgba(239,230,212,.15);transition:opacity .25s,outline-color .25s}
+.th.on{opacity:1;outline:2px solid var(--red2)}
+.th:hover{opacity:.85}
+.thm{width:100%;height:100%;object-fit:cover;display:block}
+.cnt{font-size:13.5px;color:var(--dim);margin-left:8px}
+@media (max-width:760px){.amm{max-height:24vh}.th{width:44px;height:44px}.tl,.route{gap:6px}.tn b{font-size:24px}.face{grid-template-columns:minmax(0,1fr)}.vs{display:none}}
+#close{position:fixed;top:18px;right:max(2.4vw,14px);width:48px;height:48px;border-radius:50%;border:1px solid var(--faint);font-size:22px;line-height:1;z-index:13;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s,border-color .3s}
+#close.on{opacity:1;visibility:visible}
+#close:hover{border-color:var(--dim)}
+@media (max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+#panel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+#stage{padding:64px 10vw 0;height:36vh}
+#stage svg,#stage img{max-height:30vh}
+#stage .huge{font-size:120px}
+#text{padding:18px 22px 110px;background:linear-gradient(180deg,rgba(12,9,7,.2),rgba(12,9,7,.7) 12%)}
+#text h2{margin-top:16px}
+#hint{font-size:17px;bottom:80px}
+#intro p{font-size:16.5px}
+}
+</style>
+<section id="panel" aria-live="polite">
+<div id="stage"></div>
+<div id="text"><div class="inner" id="inner"></div></div>
+</section>
+<button id="close" aria-label="Back to the room">✕</button>
+
+<script>
+{
+const EX=[
+{act:"召",tip:"New Youth, 1915",yr:"1915",nm:"New Youth",title:"A Call to Youth",meta:"Chen Duxiu, New Youth, 1915",
+imgs:[{src:"p_newyouth.jpg",cap:"新青年 New Youth, vol. 2, no. 1 (1916), the first issue under that name"},{crop:"o0",cap:"New Youth, on the shelf"}],
+lede:`China’s modern history can be read in one family: my grandfather, my parents, and me. The call that set it moving came in 1915, when Chen Duxiu told China’s young to sweep the old away. He made six demands.`,
+viz:`<div class="pairs">${[["Independent","not servile",1],["Progressive","not conservative"],["Aggressive","not retiring",1],["Cosmopolitan","not isolationist"],["Utilitarian","not formalistic"],["Scientific","not imaginative"]].map(p=>`<div class="pr${p[2]?" hot":""}"><span>${p[0]}</span><span>${p[1]}</span></div>`).join("")}</div>`,
+quote:"I have a mind, and I can determine my own beliefs.",cite:"Chen Duxiu, “Call to Youth” (1915)",
+note:"Keep the third demand in mind. It comes back at the end.",
+src:[{h:"Call to Youth: key passages",b:`<p>“The Chinese compliment others by saying, ‘He acts like an old man although still young.’ Englishmen and Americans encourage one another by saying, ‘Keep young while growing old.’”</p><p>Youth is “like early spring, like the rising sun, like trees and grass in bud, like a newly sharpened blade.”</p><p class="c">Chen Duxiu, “Call to Youth,” <em>New Youth</em> 1:1 (1915), in Teng and Fairbank, <em>China’s Response to the West</em>.</p>`}]},
+
+{act:"国",tip:"Ten yuan",yr:"1966",nm:"Hot blood",title:"Hot Blood",meta:"My grandfather, 1966",
+imgs:[{src:"p_redguards.jpg",w:440,cap:"Red Guards crowd a train during the networking of 1966"},{crop:"o1",cap:"Ten yuan, in the glass case"}],
+lede:`He was a teenager when the teachers stopped teaching. He went home to help the family, then out with every other student as a Red Guard, and finally onto the free train to Tiananmen, ten yuan from his uncle in his pocket. He barely understood it. He felt the country calling.`,
+viz:`<div class="tl">${[["1915","Chen Duxiu: youth is “like the rising sun”"],["1957","Mao: the young are “the sun at eight or nine in the morning”"],["1966","A million young people in Tiananmen Square"]].map((n,k)=>`<div class="tn${k==2?" hot":""}"><b>${n[0]}</b><i></i><span>${n[1]}</span></div>`).join("")}</div>`,
+quote:"like early spring, like the rising sun… like a newly sharpened blade.",cite:"Chen Duxiu, “Call to Youth” (1915)",
+note:"The same sun rose twice. A call to think for yourself came back as a call to march together.",
+q:"He was fighting for the country.",
+src:[{h:"History: the rallies and the free trains",b:`<p>Mao received the first mass rally of Red Guards at Tiananmen on 18 August 1966, with about a million young people in the square. From September 1966 to March 1967, students travelling as Red Guards rode trains, buses and boats without tickets and were given free food and lodging. Many had never left home before.</p>`},
+{h:"Mao, Moscow, 17 November 1957",b:`<p lang="zh">世界是你们的，也是我们的，但是归根结底是你们的。你们青年人朝气蓬勃，正在兴旺时期，好像早晨八、九点钟的太阳。希望寄托在你们身上。</p><p>“You young people, full of vigour, are in your prime, like the sun at eight or nine in the morning. Our hope rests on you.”</p>`}]},
+
+{act:"国",tip:"The uniform",yr:"1970s",nm:"What was left",title:"What Was Left",meta:"My grandfather, after",
+imgs:[{src:"grandpa_army.jpg",cap:"From my grandfather’s army album"}],
+lede:`After Beijing there was no school, so he joined the army. A year later the universities reopened, by recommendation. His father held a place, his son was in uniform, and the place went to someone else. When the era had passed, he came home to a quiet job.`,
+viz:`<div class="flow">${["School stops","Red Guard","Train to Beijing","The army","A university place, given away","命"].map((t,k,a)=>`<span class="ch${k==a.length-1?" hot":""}">${t}</span>`).join('<span class="ar">→</span>')}</div>`,
+quote:"immobile as iron.",cite:"Lu Xun, “Medicine” (1919): the crow at Xia Yu’s grave",
+note:"In “Medicine,” Xia Yu dies for a China that belongs “to all of us.” His blood ends up on a steamed bun, and at his grave even the crow will not answer.",
+q:"The call was real. Afterwards, nobody answered.",
+src:[{h:"“Medicine”: the passages",b:`<p>Xia Yu, in prison, tells the jailer that “the great Ch’ing empire belongs to all of us.” The teahouse decides he is crazy.</p><p>Old Shuan carries the blood-soaked bun home “as carefully as if it were the sole heir to an ancient house.”</p><p>At the grave, the crow stays “immobile as iron.” Only after the mothers turn away does it “fly like an arrow toward the far horizon.”</p><p class="c">Lu Xun, “Medicine” (1919), trans. Yang Hsien-yi and Gladys Yang.</p>`}]},
+
+{act:"家",tip:"A ticket south",yr:"1990s",nm:"The ladder",title:"The Ladder",meta:"My parents",
+imgs:[{src:"p_class77.jpg",cap:"A lecture hall of students admitted after the gaokao reopened, late 1970s"},{crop:"o3",cap:"Admission letter and a ticket south, on the windowsill"}],
+lede:`The gaokao reopened in 1977, a year too late for my grandfather. My parents went through that door. They tested out of Hubei, met at university, and moved south.`,
+viz:`<div class="route">${["Hubei","Gaokao","Dalian Maritime University","Graduate school","Shenzhen"].map((t,k)=>`<div class="rs${k==2?" hot":""}"><i></i><span>${t}</span></div>`).join("")}</div><p class="vcap">They met at Dalian Maritime University.</p>`,
+note:"<em>Gaokao</em> (2015) shows a mountain town in Anhui built around one exam: students repeat a whole year for a second try. For most families, it was the only ladder.",
+q:"They fought for the family.",
+src:[{h:"Watch: Gaokao, episode 1",b:`<p>A huge high school in the mountains of Anhui, where students who missed on their first try come back to try again.</p><p><a href="https://www.youtube.com/watch?v=E1OO3bi-VSg" target="_blank" rel="noopener">Gaokao (2015), episode 1, on YouTube</a></p>`}]},
+
+{act:"家",tip:"The window",yr:"2000s",nm:"The other half",title:"The Other Half",meta:"Relatives who didn’t pass, and Xu Lizhi",
+imgs:[{src:"p_foxconn.jpg",cap:"A Foxconn factory complex"},{crop:"o4",cap:"Factory dormitory lights, from the window"}],
+lede:`Relatives who didn’t pass the gaokao went to factory lines in places like Huizhou. Xu Lizhi belonged to that world: born in rural Guangdong, at Foxconn in Shenzhen from 2010, writing poems after his shifts. He died in 2014, at 24.`,
+viz:`<div class="fork"><div class="fk0">Same generation, same reason: the family</div><div class="fk1"><b>Passed</b><span>University → office in Shenzhen</span></div><div class="fk1 hot"><b>Didn’t</b><span>Assembly line → Huizhou, Shenzhen, Foxconn</span></div></div>`,
+quote:"I Swallowed a Moon Made of Iron",cite:"Xu Lizhi, title of his best-known poem (2013). The iron moon is a screw.",
+q:"One ladder. Half the generation stayed at the bottom.",
+src:[{h:"Xu Lizhi: life and poems",b:`<p>Xu Lizhi (许立志, 1990–2014). His poems include “I Swallowed a Moon Made of Iron” (我咽下一枚铁做的月亮), “Terra-Cotta Warriors on the Assembly Line” (流水线上的兵马俑) and “A Screw Fell to the Ground,” mostly written on Foxconn’s line. He published in the company paper <em>Foxconn People</em>.</p><p><a href="https://clb.org.hk/node/15034" target="_blank" rel="noopener">China Labour Bulletin: “I Swallowed an Iron Moon”</a><br><a href="https://en.wikipedia.org/wiki/Xu_Lizhi_(poet)" target="_blank" rel="noopener">Wikipedia: Xu Lizhi</a></p>`}]},
+
+{act:"己",tip:"SZX → PIT",yr:"2025",nm:"For myself",title:"For Myself",meta:"Me",
+imgs:[{crop:"o5",cap:"Boarding pass, Shenzhen to Pittsburgh"}],
+lede:`International school from primary school, then Shenzhen to Pittsburgh. I am the first in my family who gets to fight for myself.`,
+viz:`<div class="triad">${[["国","Grandfather","for the country"],["家","Parents","for the family"],["己","Me","for myself"]].map((t,k)=>`<div class="td${k==2?" hot":""}"><b class="brush">${t[0]}</b><span>${t[1]}</span><i>${t[2]}</i></div>`).join("")}</div>`,
+note:"In America, “for myself” is close to the national creed. <em>American Factory</em> puts both ideas in one plant: Fuyao’s managers call the company a family, while Ohio workers vote on their rights. As a Chinese student here, I recognize both.",
+q:"Each generation had its own mission.",
+src:[{h:"American Factory (2019)",b:`<p>Directed by Steven Bognar and Julia Reichert. The Chinese glassmaker Fuyao reopens a shuttered GM plant in Ohio; Chinese and American workers try to work together, and a union vote divides the plant.</p>`}]},
+
+{act:"传",tip:"The seal: 若水",yr:"Today",nm:"若水",title:"若水",meta:"What stayed the same",
+imgs:[{src:"p_painting.jpg",cap:"Bamboo, orchid and rock. My painting"},{src:"p_seal.jpg",cap:"The seals on it, carved by my grandfather"},{src:"cal_hanshi.jpg",cap:"寒食帖 Han Shi Letter, after Su Shi. My work"},{src:"cal_baidi.jpg",cap:"早发白帝城 Farewell to Baidi City"},{src:"cal_shengjiao.jpg",cap:"圣教序 Preface to the Sacred Teachings"},{src:"cal_bamboo.jpg",cap:"Bamboo’s Life in the Cracks"},{src:"cal_stone.jpg",cap:"Reflections on the Stone"},{src:"cal_banana.jpg",cap:"Banana Plant House"}],
+lede:`One thing did not change. My grandfather, a member of the calligraphers’ association, taught me to write. He carved every seal I use. And he gave me my name: 若水.`,
+viz:`<div class="face"><div><b>1915</b><p>“Be aggressive, not retiring.”</p><span>Chen Duxiu</span></div><div class="vs">↔</div><div class="hot"><b class="brush">若水</b><p>“The highest good is like water. It benefits all things and does not contend.”</p><span>Laozi, chapter 8</span></div></div>`,
+q:"He answered the loudest call of the century, then gave me the oldest answer.",
+src:[{h:"The works shown",b:`<p>寒食帖 Han Shi Letter, after Su Shi, 66×132 cm. 早发白帝城 Farewell to Baidi City, Li Bai, 99×24 cm. 圣教序 Preface to the Sacred Teachings, after Wang Xizhi, 130×42 cm. Bamboo’s Life in the Cracks, 33×33 cm. Reflections on the Stone, 46×34 cm. Banana Plant House, 48×34 cm. Ink on xuan paper; seals carved by my grandfather.</p><p lang="zh">上善若水，水善利万物而不争。《道德经》第八章</p>`}]},
+
+{act:"水",tip:"Epilogue",yr:"",nm:"国 · 家 · 己",title:"国 · 家 · 己",meta:"Country, family, self",epi:true,
+body:`<p class="lead">My grandfather fought for the country. My parents fought for the family. I am fighting for myself. The calls changed. The brush stayed.</p>
+<div class="src2"><h3>Sources</h3><ul>
+<li>Chen Duxiu, “Call to Youth” (1915), in Teng and Fairbank, <em>China’s Response to the West</em>.</li>
+<li>Lu Xun, “Medicine” (1919), trans. Yang Hsien-yi and Gladys Yang.</li>
+<li><em>Gaokao</em> (documentary, 2015), episode 1.</li>
+<li><em>American Factory</em>, dir. Steven Bognar and Julia Reichert (2019).</li>
+<li>Outside the course: Xu Lizhi’s poems (1990–2014); Mao Zedong, speech at Moscow University, 1957; Laozi, <em>Daodejing</em>, ch. 8.</li>
+<li>Oral history: my grandfather and my parents, December 2026. Calligraphy: my own work.</li>
+</ul></div>`}
+];
+
+const WHERE=["the magazine and the lantern on the bookshelf","the banknotes on the shelf and in the glass case","the portrait on the side table","the envelope on the windowsill","the window and the city outside","the boarding passes on the armchair and the side table","the seal on the desk, and the scroll",""];
+const NS="http://www.w3.org/2000/svg";
+const $=s=>document.querySelector(s);
+const hlPoly=$("#hlPoly"),halo=$("#halo"),rim=$("#rim"),hl=$("#hl"),dim=$("#dim");const world=$("#world"),para=$("#para"),room=$("#room"),panel=$("#panel"),stage=$("#stage"),inner=$("#inner"),closeB=$("#close"),tip=$("#tip"),intro=$("#intro"),hint=$("#hint"),home=$("#home");
+let cur=-1,open=false,started=false;const seen=new Set();
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* dust */
+{let h="";for(let i=0;i<26;i++){const x=400+rnd()*280,y=300+rnd()*160,r=.8+rnd()*1.6,d=(9+rnd()*10).toFixed(1),dl=(-rnd()*18).toFixed(1);
+h+=`<circle class="mote" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#fff1d8" style="animation-duration:${d}s;animation-delay:${dl}s"/>`}
+$("#dust").innerHTML=h}
+
+/* aspect */
+const fit=()=>room.setAttribute("preserveAspectRatio",innerWidth/innerHeight>1376/768?"xMidYMid slice":"xMidYMid meet");
+fit();addEventListener("resize",fit);
+
+/* marks */
+const storyList=$("#storyList"),nexthint=$("#nexthint"),story=$("#story"),nextRim=$("#nextRim");let last=-1;
+storyList.innerHTML=EX.map((e,i)=>`<li data-i="${i}"><button data-i="${i}"><span class="yr">${e.yr||"&nbsp;"}</span><span class="dot"></span><span class="nm">${e.nm}</span></button></li>`).join("");
+storyList.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
+const nextIdx=()=>last+1<EX.length?last+1:-1;
+function syncMarks(){const n=nextIdx();
+storyList.querySelectorAll("li").forEach((li,i)=>{li.classList.toggle("seen",seen.has(i));li.classList.toggle("next",i===n)});
+if(n<0){nexthint.innerHTML="The end. Thank you.";nextRim.setAttribute("d","");return}
+const e=EX[n];nexthint.innerHTML=last<0?`Begin with <span>${e.nm}</span>, ${WHERE[n]}`:(e.epi?`Last: <span>the epilogue</span>, press →`:`Next: <span>${e.nm}</span>, ${WHERE[n]}`);
+nextRim.setAttribute("d",EX[n].epi?"":pathFor(n))}
+/* hover */
+room.querySelectorAll(".obj").forEach(o=>{
+o.addEventListener("mousemove",e=>{if(open)return;tip.textContent=EX[o.dataset.i].tip;tip.style.left=(e.clientX+18)+"px";tip.style.top=(e.clientY-10)+"px";tip.style.opacity=1});
+o.addEventListener("mouseenter",()=>{if(open||!started)return;const d=pathFor(o.dataset.i);hlPoly.setAttribute("d",d);halo.setAttribute("d",d);rim.setAttribute("d",d);hl.classList.add("on");dim.classList.add("on")});
+o.addEventListener("mouseleave",()=>{tip.style.opacity=0;dim.classList.remove("on");hl.classList.remove("on")});
+o.addEventListener("click",()=>{if(started)show(+o.dataset.i)});
+o.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();if(started)show(+o.dataset.i)}});
+});
+
+/* parallax */
+addEventListener("mousemove",e=>{if(open)return;const dx=(e.clientX/innerWidth-.5)*-14,dy=(e.clientY/innerHeight-.5)*-9;para.style.transform=`translate(${dx}px,${dy}px)`});
+
+function zoomTo(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+world.style.transformOrigin=`${cx}px ${cy}px`;world.style.transform=`scale(1.7)`;world.classList.add("focus")}
+
+let ai=0,curImgs=[];
+const pathFor=i=>[...room.querySelectorAll(`.obj[data-i="${i}"]`)].map(p=>"M"+p.getAttribute("points").trim().split(/\s+/).join(" L")+" Z").join(" ");
+function cropBox(id){const bb=document.getElementById(id).getBBox();let w=Math.max(bb.width*1.5,230),h=Math.max(bb.height*1.4,170);if(bb.height>bb.width*2)w=Math.max(bb.width*1.9,h*.55);
+const x0=Math.max(0,Math.min(1376-w,bb.x+bb.width/2-w/2)),y0=Math.max(0,Math.min(768-h,bb.y+bb.height/2-h/2));return `${x0} ${y0} ${w} ${h}`}
+const media=(m,cls)=>m.crop?`<svg class="${cls}" viewBox="${cropBox(m.crop)}" aria-hidden="true"><image class="photo" href="room.jpg" width="1376" height="768" preserveAspectRatio="none"/></svg>`:`<img class="${cls}" src="${m.src}" alt="${m.cap||""}"${m.w&&cls==="amm"?` style="width:${m.w}px"`:""}>`;
+function renderArch(){const m=curImgs[ai];
+stage.innerHTML=`<div class="arch"><figure class="am">${media(m,"amm")}<figcaption>${m.cap||""}</figcaption></figure>${curImgs.length>1?`<div class="thumbs">${curImgs.map((t,k)=>`<button class="th${k===ai?" on":""}" data-k="${k}" aria-label="${t.cap||"Image "+(k+1)}">${media(t,"thm")}</button>`).join("")}<span class="cnt">${ai+1} / ${curImgs.length}</span></div>`:""}</div>`;
+stage.querySelectorAll(".th").forEach(b=>b.onclick=()=>{ai=+b.dataset.k;renderArch()})}
+function drawStage(i){stage.innerHTML="";const e=EX[i];ai=0;
+if(e.epi){curImgs=[];stage.innerHTML=`<div class="huge brush">若水</div><span class="seal brush" aria-hidden="true">水</span>`;return}
+curImgs=e.imgs||[];renderArch()}
+
+function fill(i){const e=EX[i];
+inner.innerHTML=`<span class="seal brush" aria-hidden="true">${e.act}</span><h2>${e.title}</h2><p class="meta">${e.meta}</p>${e.lede?`<p class="lede">${e.lede}</p>`:""}${e.body||""}${e.viz?`<div class="viz">${e.viz}</div>`:""}${e.quote?`<blockquote>${e.quote}<cite>${e.cite}</cite></blockquote>`:""}${e.note?`<p class="note">${e.note}</p>`:""}${e.q?`<p class="q">${e.q}</p>`:""}${e.src?e.src.map(x=>`<details class="sd"><summary>${x.h}</summary><div class="sdb">${x.b}</div></details>`).join(""):""}<div class="nav"><button class="nx" data-go="-1">Back to the room →</button></div>`;
+$("#text").scrollTop=0}
+
+inner.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const g=+b.dataset.go;g<0?close():show(g)});
+
+function show(i){if(i<0||i>=EX.length)return;hl.classList.remove("on");dim.classList.remove("on");hint.classList.remove("on");tip.style.opacity=0;
+const target=EX[i].epi?document.getElementById("o6b"):document.getElementById("o"+i);
+if(!open){zoomTo(target);open=true;cur=i;last=Math.max(last,i);seen.add(i);fill(i);panel.classList.add("on");drawStage(i);closeB.classList.add("on")}
+else{cur=i;last=Math.max(last,i);seen.add(i);inner.classList.add("fade");stage.style.opacity=0;stage.style.transition="opacity .3s";
+setTimeout(()=>{fill(i);drawStage(i);inner.classList.remove("fade");stage.style.opacity=1},320)}
+document.body.classList.add("reading");syncMarks();nextRim.style.visibility="hidden"}
+
+function close(){open=false;document.body.classList.remove("reading");panel.classList.remove("on");closeB.classList.remove("on");world.style.transform="";world.classList.remove("focus");syncMarks();nextRim.style.visibility="visible"}
+closeB.addEventListener("click",close);
+
+function reveal(){story.classList.add("on");home.classList.add("on");syncMarks();setTimeout(()=>hint.classList.add("on"),300);setTimeout(()=>hint.classList.remove("on"),6500)}
+function start(){if(started)return;started=true;intro.classList.add("gone");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduce){world.classList.remove("intro");reveal();return}
+const warp=$("#warp"),wy=$("#wy"),ws=$("#ws"),flash=$("#flash");
+world.classList.remove("intro");world.classList.add("warping");void world.offsetWidth;
+flash.animate([{opacity:.75},{opacity:0}],{duration:700,easing:"ease-out"});
+warp.classList.remove("out");warp.classList.add("on");ws.textContent="travelling back";
+const A=2026,B=1915,T=2200,t0=performance.now();
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+setTimeout(()=>{world.classList.add("settle");world.classList.remove("warping")},250);
+(function tick(now){const t=Math.min(1,(now-t0)/T),y=Math.round(A-(A-B)*ease(t));
+wy.textContent=y;wy.style.opacity=t<1?(.55+Math.random()*.45):1;wy.style.transform=t<1?`translateY(${((Math.random()-.5)*4).toFixed(1)}px)`:"none";
+if(t<1)requestAnimationFrame(tick);else{ws.textContent="where the story begins";
+setTimeout(()=>{warp.classList.add("out");setTimeout(()=>{warp.classList.remove("on","out");world.classList.remove("settle");reveal()},900)},700)}})(t0)}
+$("#enter").addEventListener("click",start);
+home.addEventListener("click",()=>{close();started=false;intro.classList.remove("gone");world.classList.add("intro");story.classList.remove("on");home.classList.remove("on");nextRim.setAttribute("d","")});
+
+addEventListener("keydown",e=>{
+if(!started){if(e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();start()}return}
+if(open){if(e.key==="ArrowRight"){e.preventDefault();if(ai<curImgs.length-1){ai++;renderArch()}else close()}else if(e.key==="ArrowLeft"){e.preventDefault();if(ai>0){ai--;renderArch()}}else if(e.key==="Escape"){e.preventDefault();close()}return}
+if(e.key==="ArrowRight"){e.preventDefault();const n=nextIdx();if(n>=0)show(n)}
+else if(e.key==="ArrowLeft"&&last>=0){e.preventDefault();show(last)}});
+}
+</script>
+</body>
+</html>
